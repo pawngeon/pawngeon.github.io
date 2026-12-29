@@ -205,7 +205,7 @@ const simpan=()=>{if(SIM)return;try{localStorage.rimbaP=JSON.stringify(P);L?loca
 const kt=id=>G&&G.mode==='jelajah'&&L?L.k[id]||0:0;
 
 /* ---------- akun ---------- */
-const FB=null,FBV='https://www.gstatic.com/firebasejs/13.5.1/',bisaAkun=()=>!!FB&&/^(pawngeon\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname);
+const FB={"apiKey": "AIzaSyAyvfRrCJiNySQl7qUY5lXNUzJX15-mLf8", "authDomain": "pawngeon.firebaseapp.com", "projectId": "pawngeon", "storageBucket": "pawngeon.firebasestorage.app", "messagingSenderId": "960576178787", "appId": "1:960576178787:web:69ad3c837aa501e7e4c656"},FBV='https://www.gstatic.com/firebasejs/13.5.1/',bisaAkun=()=>!!FB&&/^(pawngeon\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname);
 let akun=null,fb=null,fbJ=null,statusA='',jamA=0,tunda=null,sibukA=false;
 const metaA=v=>{try{if(v){localStorage.pgSync=JSON.stringify(v);return v}return JSON.parse(localStorage.pgSync||'null')||{}}catch(e){return{}}},modeA=v=>{try{if(v)localStorage.pgMode=v;return localStorage.pgMode||''}catch(e){return'tamu'}};
 function muatFb(){return fbJ=fbJ||(async()=>{const[a,b,c]=await Promise.all(['app','auth','firestore-lite'].map(q=>import(FBV+'firebase-'+q+'.js'))),ap=a.initializeApp(FB);fb={b,c,au:b.getAuth(ap),db:c.getFirestore(ap)};b.onAuthStateChanged(fb.au,u=>{const lama=akun;akun=u;if(u&&(!lama||lama.uid!==u.uid))cocokkan();segarAkun()});return fb})().catch(e=>{fbJ=null;throw e})}
